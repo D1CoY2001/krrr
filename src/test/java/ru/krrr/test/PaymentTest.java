@@ -1,6 +1,4 @@
 package ru.krrr.test;
-
-import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.*;
 import ru.krrr.data.Db;
 import ru.krrr.page.PaymentPage;
@@ -8,9 +6,7 @@ import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class PaymentTest {
-    @BeforeAll
-    static void setup() { Configuration.browser = "chrome"; }
-
+    
     @AfterEach
     void tearDown() { closeWebDriver(); }
 
