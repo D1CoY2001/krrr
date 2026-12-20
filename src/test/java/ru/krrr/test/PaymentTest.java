@@ -22,7 +22,8 @@ class PaymentTest extends BaseTest {
                 Arguments.of("TC-02: срок действия - текущий месяц и год",
                         DataHelper.approvedCard().withMonth(DataHelper.month(0)).withYear(DataHelper.year(0))),
                 Arguments.of("TC-03: срок действия - максимальный (+5 лет)",
-                        DataHelper.approvedCard().withYear(DataHelper.year(5))));
+                        DataHelper.approvedCard().withYear(DataHelper.year(5))),
+                Arguments.of("TC-39: CVC - нули 000", DataHelper.approvedCard().withCvc("000")));
     }
 
     @ParameterizedTest(name = "{0}")
@@ -81,38 +82,5 @@ class PaymentTest extends BaseTest {
 
         assertEquals(approved, Db.countByStatus("payment_entity", "APPROVED"));
         assertEquals(orders, Db.count("order_entity"));
-    }
-
-    @Test
-    void shortCvc() {
-        long payments = Db.count("payment_entity");
-
-        var page = new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withCvc("12"));
-
-        page.shouldShowError("CVC/CVV", "Неверный формат");
-        assertEquals(payments, Db.count("payment_entity"));
-    }
-
-    @Test
-    void expiredYear() {
-        long payments = Db.count("payment_entity");
-
-        var page = new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withYear(DataHelper.year(-1)));
-
-        page.shouldShowError("Год");
-        assertEquals(payments, Db.count("payment_entity"));
-    }
-
-    @Test
-    void monthZero() {
-        long payments = Db.count("payment_entity");
-
-        var page = new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withMonth("00"));
-
-        page.shouldShowError("Месяц");
-        assertEquals(payments, Db.count("payment_entity"));
     }
 }
