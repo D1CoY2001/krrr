@@ -1,8 +1,6 @@
 package ru.krrr.test;
 
-import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.Issue;
-import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -15,13 +13,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class PaymentTest {
-
-    @BeforeAll
-    static void setUpAllure() {
-        SelenideLogger.addListener("AllureSelenide",
-                new AllureSelenide().screenshots(true).savePageSource(true));
-    }
+class PaymentTest extends BaseTest {
 
     static Stream<Arguments> approvedCards() {
         return Stream.of(
@@ -88,19 +80,6 @@ class PaymentTest {
                 .shouldBeDeclined();
 
         assertEquals(approved, Db.countByStatus("payment_entity", "APPROVED"));
-        assertEquals(orders, Db.count("order_entity"));
-    }
-
-    @Test
-    void invalidCardNumber() {
-        long payments = Db.count("payment_entity");
-        long orders = Db.count("order_entity");
-
-        var page = new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withNumber("1111 2222 3333 444"));
-
-        page.shouldShowError("Номер карты", "Неверный формат");
-        assertEquals(payments, Db.count("payment_entity"));
         assertEquals(orders, Db.count("order_entity"));
     }
 

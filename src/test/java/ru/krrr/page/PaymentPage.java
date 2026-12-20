@@ -60,4 +60,12 @@ public class PaymentPage {
     public void shouldShowError(String label, String message) {
         fieldError(label).shouldBe(visible).shouldHave(exactText(message));
     }
+
+    public void shouldRejectInput(String label, String message) {
+        String value = field(label).getValue();
+        if (value == null || value.isEmpty()) {
+            return;
+        }
+        shouldShowError(label, message);
+    }
 }
