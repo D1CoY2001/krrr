@@ -2,8 +2,10 @@ package ru.krrr.data;
 
 import org.apache.commons.dbutils.QueryRunner;
 import org.apache.commons.dbutils.handlers.MapHandler;
+import org.apache.commons.dbutils.handlers.MapListHandler;
 import org.apache.commons.dbutils.handlers.ScalarHandler;
 import java.sql.*;
+import java.util.List;
 import java.util.Map;
 
 public class Db {
@@ -24,6 +26,12 @@ public class Db {
         try (Connection c = conn()) {
             return new QueryRunner().query(c,
                 "select count(*) from " + table + " where status = ?", new ScalarHandler<Long>(), status);
+        } catch (SQLException e) { throw new RuntimeException(e); }
+    }
+
+    public static List<Map<String, Object>> all(String table) {
+        try (Connection c = conn()) {
+            return new QueryRunner().query(c, "select * from " + table, new MapListHandler());
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
