@@ -1,4 +1,6 @@
 package ru.krrr.test;
+import com.codeborne.selenide.logevents.SelenideLogger;
+import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.*;
 import ru.krrr.data.DataHelper;
 import ru.krrr.data.Db;
@@ -8,6 +10,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class PaymentTest {
     
+    @BeforeAll
+    static void setUpAllure() {
+        SelenideLogger.addListener("AllureSelenide",
+                new AllureSelenide().screenshots(true).savePageSource(true));
+    }
+
     @AfterEach
     void tearDown() { closeWebDriver(); }
 
