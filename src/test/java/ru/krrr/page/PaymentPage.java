@@ -4,6 +4,7 @@ import com.codeborne.selenide.SelenideElement;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import java.time.Duration;
+import ru.krrr.data.DataHelper;
 
 public class PaymentPage {
     private final SelenideElement buyButton = $$("button").findBy(exactText("Купить"));
@@ -36,6 +37,9 @@ public class PaymentPage {
         return this;
     }
 
+    public PaymentPage pay(DataHelper.CardInfo card) {
+        return pay(card.number(), card.month(), card.year(), card.holder(), card.cvc());
+    }
     public void shouldBeApproved() {
         okNotification.shouldBe(visible, Duration.ofSeconds(15));
         okNotification.$(".notification__title").shouldHave(exactText("Успешно"));

@@ -1,5 +1,6 @@
 package ru.krrr.test;
 import org.junit.jupiter.api.*;
+import ru.krrr.data.DataHelper;
 import ru.krrr.data.Db;
 import ru.krrr.page.PaymentPage;
 import static com.codeborne.selenide.Selenide.closeWebDriver;
@@ -16,7 +17,7 @@ class PaymentTest {
         long orders = Db.count("order_entity");
 
         new PaymentPage().open()
-                .pay("1111 2222 3333 4444", "12", "27", "IVAN IVANOV", "123")
+                .pay(DataHelper.approvedCard())
                 .shouldBeApproved();
 
         assertEquals(payments + 1, Db.count("payment_entity"));
@@ -32,7 +33,7 @@ class PaymentTest {
         long payments = Db.count("payment_entity");
 
         new PaymentPage().open()
-                .pay("5555 6666 7777 8888", "12", "27", "IVAN IVANOV", "123")
+                .pay(DataHelper.declinedCard())
                 .shouldBeDeclined();
 
         assertEquals(payments + 1, Db.count("payment_entity"));
@@ -47,7 +48,7 @@ class PaymentTest {
         long orders = Db.count("order_entity");
 
         var page = new PaymentPage().open()
-                .pay("1111 2222 3333 444", "12", "27", "IVAN IVANOV", "123");
+                .pay(DataHelper.approvedCard().withNumber("1111 2222 3333 444"));
 
         page.shouldShowError("Номер карты", "Неверный формат");
         assertEquals(payments, Db.count("payment_entity"));
@@ -59,7 +60,7 @@ class PaymentTest {
         long payments = Db.count("payment_entity");
 
         var page = new PaymentPage().open()
-                .pay("1111 2222 3333 4444", "12", "27", "IVAN IVANOV", "12");
+                .pay(DataHelper.approvedCard().withCvc("12"));
 
         page.shouldShowError("CVC/CVV", "Неверный формат");
         assertEquals(payments, Db.count("payment_entity"));
@@ -70,7 +71,7 @@ class PaymentTest {
         long payments = Db.count("payment_entity");
 
         var page = new PaymentPage().open()
-                .pay("1111 2222 3333 4444", "12", "20", "IVAN IVANOV", "123");
+                .pay(DataHelper.approvedCard().withYear(DataHelper.year(-1)));
 
         page.shouldShowError("Год");
         assertEquals(payments, Db.count("payment_entity"));
@@ -81,7 +82,7 @@ class PaymentTest {
         long payments = Db.count("payment_entity");
 
         var page = new PaymentPage().open()
-                .pay("1111 2222 3333 4444", "00", "27", "IVAN IVANOV", "123");
+                .pay(DataHelper.approvedCard().withMonth("00"));
 
         page.shouldShowError("Месяц");
         assertEquals(payments, Db.count("payment_entity"));
