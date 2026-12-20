@@ -20,6 +20,13 @@ public class Db {
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
+    public static long countByStatus(String table, String status) {
+        try (Connection c = conn()) {
+            return new QueryRunner().query(c,
+                "select count(*) from " + table + " where status = ?", new ScalarHandler<Long>(), status);
+        } catch (SQLException e) { throw new RuntimeException(e); }
+    }
+
     public static Map<String, Object> last(String table) {
         try (Connection c = conn()) {
             return new QueryRunner().query(c,
