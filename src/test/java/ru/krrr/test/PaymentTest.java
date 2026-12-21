@@ -96,4 +96,17 @@ class PaymentTest extends BaseTest {
 
         assertEquals(orders, Db.count("order_entity"));
     }
+
+    @Test
+    @DisplayName("TC-39: CVC - нули 000")
+    void cvcZeros() {
+        long payments = Db.count("payment_entity");
+        long orders = Db.count("order_entity");
+
+        new PaymentPage()
+                .pay(DataHelper.withCvc(DataHelper.approvedCard(), "000"))
+                .shouldBeApproved();
+
+        assertApprovedRecorded(payments, orders);
+    }
 }
