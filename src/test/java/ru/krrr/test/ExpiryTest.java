@@ -34,14 +34,14 @@ class ExpiryTest extends BaseTest {
     @DisplayName("TC-12: месяц - пустое поле")
     @Issue("4")
     void emptyMonth() {
-        checkRejected(DataHelper.approvedCard().withMonth(""), "Месяц", REQUIRED);
+        checkRejected(DataHelper.withMonth(DataHelper.approvedCard(), ""), "Месяц", REQUIRED);
     }
 
     @Test
     @DisplayName("TC-13: месяц - 00")
     @Issue("5")
     void monthZero() {
-        checkRejected(DataHelper.approvedCard().withMonth("00"), "Месяц", WRONG_TERM);
+        checkRejected(DataHelper.withMonth(DataHelper.approvedCard(), "00"), "Месяц", WRONG_TERM);
     }
 
     @Test
@@ -49,31 +49,31 @@ class ExpiryTest extends BaseTest {
     void pastMonthOfCurrentYear() {
         assumeTrue(LocalDate.now().getMonthValue() > 1,
                 "В январе прошедшего месяца текущего года не существует");
-        checkRejected(DataHelper.approvedCard()
-                .withMonth(DataHelper.month(-1)).withYear(DataHelper.year(0)), "Месяц", EXPIRED);
+        var card = DataHelper.withMonth(DataHelper.approvedCard(), DataHelper.month(-1));
+        checkRejected(DataHelper.withYear(card, DataHelper.year(0)), "Месяц", EXPIRED);
     }
 
     @Test
     @DisplayName("TC-19: год - пустое поле")
     @Issue("4")
     void emptyYear() {
-        checkRejected(DataHelper.approvedCard().withYear(""), "Год", REQUIRED);
+        checkRejected(DataHelper.withYear(DataHelper.approvedCard(), ""), "Год", REQUIRED);
     }
 
     static Stream<Arguments> invalidExpiry() {
         var card = DataHelper.approvedCard();
         return Stream.of(
-                Arguments.of("TC-14: месяц - 13", card.withMonth("13"), "Месяц", WRONG_TERM),
-                Arguments.of("TC-15: месяц - 1 цифра", card.withMonth("1"), "Месяц", FORMAT),
-                Arguments.of("TC-16: месяц - буквы", card.withMonth("ab"), "Месяц", FORMAT),
-                Arguments.of("TC-17: месяц - спецсимволы", card.withMonth("@#"), "Месяц", FORMAT),
-                Arguments.of("TC-20: год - 00", card.withYear("00"), "Год", EXPIRED),
-                Arguments.of("TC-21: год - прошлый год", card.withYear(DataHelper.year(-1)), "Год", EXPIRED),
-                Arguments.of("TC-22: год - текущий + 6 лет", card.withYear(DataHelper.year(6)), "Год", WRONG_TERM),
-                Arguments.of("TC-23: год - текущий + 7 лет", card.withYear(DataHelper.year(7)), "Год", WRONG_TERM),
-                Arguments.of("TC-24: год - 1 цифра", card.withYear("2"), "Год", FORMAT),
-                Arguments.of("TC-25: год - буквы", card.withYear("ab"), "Год", FORMAT),
-                Arguments.of("TC-26: год - спецсимволы", card.withYear("@#"), "Год", FORMAT));
+                Arguments.of("TC-14: месяц - 13", DataHelper.withMonth(card, "13"), "Месяц", WRONG_TERM),
+                Arguments.of("TC-15: месяц - 1 цифра", DataHelper.withMonth(card, "1"), "Месяц", FORMAT),
+                Arguments.of("TC-16: месяц - буквы", DataHelper.withMonth(card, "ab"), "Месяц", FORMAT),
+                Arguments.of("TC-17: месяц - спецсимволы", DataHelper.withMonth(card, "@#"), "Месяц", FORMAT),
+                Arguments.of("TC-20: год - 00", DataHelper.withYear(card, "00"), "Год", EXPIRED),
+                Arguments.of("TC-21: год - прошлый год", DataHelper.withYear(card, DataHelper.year(-1)), "Год", EXPIRED),
+                Arguments.of("TC-22: год - текущий + 6 лет", DataHelper.withYear(card, DataHelper.year(6)), "Год", WRONG_TERM),
+                Arguments.of("TC-23: год - текущий + 7 лет", DataHelper.withYear(card, DataHelper.year(7)), "Год", WRONG_TERM),
+                Arguments.of("TC-24: год - 1 цифра", DataHelper.withYear(card, "2"), "Год", FORMAT),
+                Arguments.of("TC-25: год - буквы", DataHelper.withYear(card, "ab"), "Год", FORMAT),
+                Arguments.of("TC-26: год - спецсимволы", DataHelper.withYear(card, "@#"), "Год", FORMAT));
     }
 
     @ParameterizedTest(name = "{0}")

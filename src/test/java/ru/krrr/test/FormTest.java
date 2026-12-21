@@ -52,7 +52,7 @@ class FormTest extends BaseTest {
     @Test
     @DisplayName("TC-42: данные карты не хранятся в БД")
     void cardDataIsNotStored() {
-        var card = DataHelper.approvedCard().withHolder("IVAN PETROV").withCvc("123");
+        var card = DataHelper.withCvc(DataHelper.withHolder(DataHelper.approvedCard(), "IVAN PETROV"), "123");
 
         new PaymentPage().open()
                 .pay(card)

@@ -20,7 +20,7 @@ class CardNumberTest extends BaseTest {
         var before = DbState.now();
 
         new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withNumber(""))
+                .pay(DataHelper.withNumber(DataHelper.approvedCard(), ""))
                 .shouldShowError("Номер карты", "Поле обязательно для заполнения");
 
         before.assertUnchanged();
@@ -38,7 +38,7 @@ class CardNumberTest extends BaseTest {
         var before = DbState.now();
 
         new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withNumber(number))
+                .pay(DataHelper.withNumber(DataHelper.approvedCard(), number))
                 .shouldShowError("Номер карты", "Неверный формат");
 
         before.assertUnchanged();
@@ -56,7 +56,7 @@ class CardNumberTest extends BaseTest {
         var before = DbState.now();
 
         new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withNumber(number))
+                .pay(DataHelper.withNumber(DataHelper.approvedCard(), number))
                 .shouldRejectInput("Номер карты", "Неверный формат");
 
         before.assertUnchanged();

@@ -13,25 +13,6 @@ public class DataHelper {
     }
 
     public record CardInfo(String number, String month, String year, String holder, String cvc) {
-        public CardInfo withNumber(String number) {
-            return new CardInfo(number, month, year, holder, cvc);
-        }
-
-        public CardInfo withMonth(String month) {
-            return new CardInfo(number, month, year, holder, cvc);
-        }
-
-        public CardInfo withYear(String year) {
-            return new CardInfo(number, month, year, holder, cvc);
-        }
-
-        public CardInfo withHolder(String holder) {
-            return new CardInfo(number, month, year, holder, cvc);
-        }
-
-        public CardInfo withCvc(String cvc) {
-            return new CardInfo(number, month, year, holder, cvc);
-        }
     }
 
     public static String approvedNumber() {
@@ -70,5 +51,25 @@ public class DataHelper {
 
     public static CardInfo declinedCard() {
         return validCard(declinedNumber());
+    }
+
+    public static CardInfo withNumber(CardInfo card, String number) {
+        return new CardInfo(number, card.month(), card.year(), card.holder(), card.cvc());
+    }
+
+    public static CardInfo withMonth(CardInfo card, String month) {
+        return new CardInfo(card.number(), month, card.year(), card.holder(), card.cvc());
+    }
+
+    public static CardInfo withYear(CardInfo card, String year) {
+        return new CardInfo(card.number(), card.month(), year, card.holder(), card.cvc());
+    }
+
+    public static CardInfo withHolder(CardInfo card, String holder) {
+        return new CardInfo(card.number(), card.month(), card.year(), holder, card.cvc());
+    }
+
+    public static CardInfo withCvc(CardInfo card, String cvc) {
+        return new CardInfo(card.number(), card.month(), card.year(), card.holder(), cvc);
     }
 }

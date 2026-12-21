@@ -31,15 +31,15 @@ class HolderCvcTest extends BaseTest {
     @DisplayName("TC-27: владелец - пустое поле")
     @Issue("4")
     void emptyHolder() {
-        checkRejected(DataHelper.approvedCard().withHolder(""), HOLDER, REQUIRED);
+        checkRejected(DataHelper.withHolder(DataHelper.approvedCard(), ""), HOLDER, REQUIRED);
     }
 
     static Stream<Arguments> holdersWithInvalidChars() {
         var card = DataHelper.approvedCard();
         return Stream.of(
-                Arguments.of("TC-28: владелец - кириллица", card.withHolder("Иван Петров")),
-                Arguments.of("TC-29: владелец - цифры", card.withHolder("12345")),
-                Arguments.of("TC-30: владелец - спецсимволы", card.withHolder("!@#$%")));
+                Arguments.of("TC-28: владелец - кириллица", DataHelper.withHolder(card, "Иван Петров")),
+                Arguments.of("TC-29: владелец - цифры", DataHelper.withHolder(card, "12345")),
+                Arguments.of("TC-30: владелец - спецсимволы", DataHelper.withHolder(card, "!@#$%")));
     }
 
     @ParameterizedTest(name = "{0}")
@@ -52,9 +52,9 @@ class HolderCvcTest extends BaseTest {
     static Stream<Arguments> invalidHolders() {
         var card = DataHelper.approvedCard();
         return Stream.of(
-                Arguments.of("TC-31: владелец - один символ", card.withHolder("I"), FORMAT),
-                Arguments.of("TC-32: владелец - 100 символов", card.withHolder("A".repeat(100)), FORMAT),
-                Arguments.of("TC-33: владелец - только пробелы", card.withHolder("   "), REQUIRED));
+                Arguments.of("TC-31: владелец - один символ", DataHelper.withHolder(card, "I"), FORMAT),
+                Arguments.of("TC-32: владелец - 100 символов", DataHelper.withHolder(card, "A".repeat(100)), FORMAT),
+                Arguments.of("TC-33: владелец - только пробелы", DataHelper.withHolder(card, "   "), REQUIRED));
     }
 
     @ParameterizedTest(name = "{0}")
@@ -67,16 +67,16 @@ class HolderCvcTest extends BaseTest {
     @DisplayName("TC-34: CVC - пустое поле")
     @Issue("4")
     void emptyCvc() {
-        checkRejected(DataHelper.approvedCard().withCvc(""), CVC, REQUIRED);
+        checkRejected(DataHelper.withCvc(DataHelper.approvedCard(), ""), CVC, REQUIRED);
     }
 
     static Stream<Arguments> invalidCvc() {
         var card = DataHelper.approvedCard();
         return Stream.of(
-                Arguments.of("TC-35: CVC - 2 цифры", card.withCvc("12")),
-                Arguments.of("TC-36: CVC - 1 цифра", card.withCvc("1")),
-                Arguments.of("TC-37: CVC - буквы", card.withCvc("abc")),
-                Arguments.of("TC-38: CVC - спецсимволы", card.withCvc("@#$")));
+                Arguments.of("TC-35: CVC - 2 цифры", DataHelper.withCvc(card, "12")),
+                Arguments.of("TC-36: CVC - 1 цифра", DataHelper.withCvc(card, "1")),
+                Arguments.of("TC-37: CVC - буквы", DataHelper.withCvc(card, "abc")),
+                Arguments.of("TC-38: CVC - спецсимволы", DataHelper.withCvc(card, "@#$")));
     }
 
     @ParameterizedTest(name = "{0}")

@@ -46,7 +46,7 @@ class PaymentTest {
         long orders = Db.count("order_entity");
 
         var page = new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withNumber("1111 2222 3333 444"));
+                .pay(DataHelper.withNumber(DataHelper.approvedCard(), "1111 2222 3333 444"));
 
         page.shouldShowError("Номер карты", "Неверный формат");
         assertEquals(payments, Db.count("payment_entity"));
@@ -58,7 +58,7 @@ class PaymentTest {
         long payments = Db.count("payment_entity");
 
         var page = new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withCvc("12"));
+                .pay(DataHelper.withCvc(DataHelper.approvedCard(), "12"));
 
         page.shouldShowError("CVC/CVV", "Неверный формат");
         assertEquals(payments, Db.count("payment_entity"));
@@ -69,7 +69,7 @@ class PaymentTest {
         long payments = Db.count("payment_entity");
 
         var page = new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withYear(DataHelper.year(-1)));
+                .pay(DataHelper.withYear(DataHelper.approvedCard(), DataHelper.year(-1)));
 
         page.shouldShowError("Год");
         assertEquals(payments, Db.count("payment_entity"));
@@ -80,7 +80,7 @@ class PaymentTest {
         long payments = Db.count("payment_entity");
 
         var page = new PaymentPage().open()
-                .pay(DataHelper.approvedCard().withMonth("00"));
+                .pay(DataHelper.withMonth(DataHelper.approvedCard(), "00"));
 
         page.shouldShowError("Месяц");
         assertEquals(payments, Db.count("payment_entity"));
