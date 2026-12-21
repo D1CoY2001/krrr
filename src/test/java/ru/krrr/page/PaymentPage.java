@@ -21,9 +21,8 @@ public class PaymentPage {
                 + "']/following-sibling::span[contains(@class,'input__sub')]");
     }
 
-    public PaymentPage open() {
+    public PaymentPage() {
         com.codeborne.selenide.Selenide.open("http://localhost:8080");
-        return this;
     }
 
     public PaymentPage pay(String number, String month, String year, String owner, String cvc) {

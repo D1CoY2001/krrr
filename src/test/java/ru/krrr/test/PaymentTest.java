@@ -14,7 +14,7 @@ class PaymentTest {
         long payments = Db.count("payment_entity");
         long orders = Db.count("order_entity");
 
-        new PaymentPage().open()
+        new PaymentPage()
                 .pay(DataHelper.approvedCard())
                 .shouldBeApproved();
 
@@ -30,7 +30,7 @@ class PaymentTest {
     void declinedCard() {
         long payments = Db.count("payment_entity");
 
-        new PaymentPage().open()
+        new PaymentPage()
                 .pay(DataHelper.declinedCard())
                 .shouldBeDeclined();
 
@@ -45,7 +45,7 @@ class PaymentTest {
         long payments = Db.count("payment_entity");
         long orders = Db.count("order_entity");
 
-        var page = new PaymentPage().open()
+        var page = new PaymentPage()
                 .pay(DataHelper.withNumber(DataHelper.approvedCard(), "1111 2222 3333 444"));
 
         page.shouldShowError("Номер карты", "Неверный формат");
@@ -57,7 +57,7 @@ class PaymentTest {
     void shortCvc() {
         long payments = Db.count("payment_entity");
 
-        var page = new PaymentPage().open()
+        var page = new PaymentPage()
                 .pay(DataHelper.withCvc(DataHelper.approvedCard(), "12"));
 
         page.shouldShowError("CVC/CVV", "Неверный формат");
@@ -68,7 +68,7 @@ class PaymentTest {
     void expiredYear() {
         long payments = Db.count("payment_entity");
 
-        var page = new PaymentPage().open()
+        var page = new PaymentPage()
                 .pay(DataHelper.withYear(DataHelper.approvedCard(), DataHelper.year(-1)));
 
         page.shouldShowError("Год");
@@ -79,7 +79,7 @@ class PaymentTest {
     void monthZero() {
         long payments = Db.count("payment_entity");
 
-        var page = new PaymentPage().open()
+        var page = new PaymentPage()
                 .pay(DataHelper.withMonth(DataHelper.approvedCard(), "00"));
 
         page.shouldShowError("Месяц");

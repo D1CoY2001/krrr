@@ -19,7 +19,7 @@ class CardNumberTest extends BaseTest {
     void emptyNumber() {
         var before = DbState.now();
 
-        new PaymentPage().open()
+        new PaymentPage()
                 .pay(DataHelper.withNumber(DataHelper.approvedCard(), ""))
                 .shouldShowError("Номер карты", "Поле обязательно для заполнения");
 
@@ -37,7 +37,7 @@ class CardNumberTest extends BaseTest {
     void wrongLengthNumber(String name, String number) {
         var before = DbState.now();
 
-        new PaymentPage().open()
+        new PaymentPage()
                 .pay(DataHelper.withNumber(DataHelper.approvedCard(), number))
                 .shouldShowError("Номер карты", "Неверный формат");
 
@@ -55,7 +55,7 @@ class CardNumberTest extends BaseTest {
     void nonDigitNumber(String name, String number) {
         var before = DbState.now();
 
-        new PaymentPage().open()
+        new PaymentPage()
                 .pay(DataHelper.withNumber(DataHelper.approvedCard(), number))
                 .shouldRejectInput("Номер карты", "Неверный формат");
 

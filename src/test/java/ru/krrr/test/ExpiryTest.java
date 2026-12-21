@@ -23,7 +23,7 @@ class ExpiryTest extends BaseTest {
     private void checkRejected(DataHelper.CardInfo card, String label, String message) {
         var before = DbState.now();
 
-        new PaymentPage().open()
+        new PaymentPage()
                 .pay(card)
                 .shouldShowError(label, message);
 

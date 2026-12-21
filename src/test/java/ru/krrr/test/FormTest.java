@@ -22,7 +22,7 @@ class FormTest extends BaseTest {
     void emptyForm() {
         var before = DbState.now();
 
-        var page = new PaymentPage().open()
+        var page = new PaymentPage()
                 .pay(new DataHelper.CardInfo("", "", "", "", ""));
 
         assertAll(
@@ -40,7 +40,7 @@ class FormTest extends BaseTest {
     void zerosInAllFields() {
         var before = DbState.now();
 
-        var page = new PaymentPage().open()
+        var page = new PaymentPage()
                 .pay(new DataHelper.CardInfo("0000 0000 0000 0000", "00", "00", DataHelper.holder(), "000"));
 
         assertAll(
@@ -54,7 +54,7 @@ class FormTest extends BaseTest {
     void cardDataIsNotStored() {
         var card = DataHelper.withCvc(DataHelper.withHolder(DataHelper.approvedCard(), "IVAN PETROV"), "123");
 
-        new PaymentPage().open()
+        new PaymentPage()
                 .pay(card)
                 .shouldBeApproved();
 
