@@ -1,15 +1,13 @@
 package ru.krrr.test;
-import org.junit.jupiter.api.*;
+
+import org.junit.jupiter.api.Test;
 import ru.krrr.data.DataHelper;
 import ru.krrr.data.Db;
 import ru.krrr.page.PaymentPage;
-import static com.codeborne.selenide.Selenide.closeWebDriver;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class PaymentTest {
-    
-    @AfterEach
-    void tearDown() { closeWebDriver(); }
 
     @Test
     void approvedCard() {
